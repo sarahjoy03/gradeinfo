@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gradeinfo</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.container {
+    width: 700px;
+    margin: auto;
+    border: 2px solid black;
+    padding: 20px;
+}
+
+button {
+    margin: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+input {
+    padding: 8px;
+    width: 250px;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table, th, td {
+    border: 1px solid black;
+}
+
+th, td {
+    padding: 8px;
+    text-align: center;
+}
+
+.passed { color: green; font-weight: bold; }
+.failed { color: red; font-weight: bold; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Gradeinfo</h2>
+
+<div>
+<button onclick="filterStatus('present')">Show Present</button>
+<button onclick="filterStatus('absent')">Show Absent</button><br>
+<button onclick="filterStatus('passed')">Show Passed</button>
+<button onclick="filterStatus('failed')">Show Failed</button>
+<button onclick="showAll()">Show All</button>
+</div>
+
+<div>
+<input type="text" id="search" placeholder="Search name..." onkeyup="searchStudent()">
+</div>
+
+<table id="gradeTable">
+<thead>
+<tr>
+<th>Name</th>
+<th>G1</th>
+<th>G2</th>
+<th>G3</th>
+<th>Ave</th>
+<th>Remarks</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr data-present="true">
+<td>Jake</td><td>85</td><td>88</td><td>90</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+<tr data-present="false">
+<td>Gerald</td><td>70</td><td>75</td><td>72</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+<tr data-present="true">
+<td>John Dexter</td><td>95</td><td>92</td><td>94</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+<tr data-present="true">
+<td>Jamaica</td><td>60</td><td>65</td><td>70</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+<tr data-present="true">
+<td>Jolina</td><td>88</td><td>85</td><td>90</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+<tr data-present="false">
+<td>Sarah</td><td>78</td><td>80</td><td>82</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+<tr data-present="true">
+<td>Czeahamford</td><td>92</td><td>89</td><td>94</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+<tr data-present="false">
+<td>Mc Kenneth</td><td>73</td><td>70</td><td>68</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+<tr data-present="true">
+<td>Kaye</td><td>81</td><td>84</td><td>79</td>
+<td class="ave"></td>
+<td class="remarks"></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<script>
+
+/////////////////////
+// COMPUTE AVERAGE + REMARKS
+/////////////////////
+
+function computeGrades(){
+let rows = document.querySelectorAll("#gradeTable tbody tr");
+
+rows.forEach(row => {
+
+let g1 = Number(row.cells[1].textContent);
+let g2 = Number(row.cells[2].textContent);
+let g3 = Number(row.cells[3].textContent);
+
+let ave = (g1 + g2 + g3) / 3;
+
+row.cells[4].textContent = ave.toFixed(2);
+
+if(ave >= 75){
+row.cells[5].textContent = "Passed";
+row.cells[5].className = "remarks passed";
+row.dataset.result = "passed";
+}
+else{
+row.cells[5].textContent = "Failed";
+row.cells[5].className = "remarks failed";
+row.dataset.result = "failed";
+}
+
+});
+
+}
+
+/////////////////////
+// SEARCH
+/////////////////////
+
+function searchStudent(){
+let input = document.getElementById("search").value.toLowerCase();
+let rows = document.querySelectorAll("#gradeTable tbody tr");
+
+rows.forEach(row=>{
+let name = row.cells[0].textContent.toLowerCase();
+row.style.display = name.includes(input) ? "" : "none";
+});
+}
+
+/////////////////////
+// FILTER BUTTONS
+/////////////////////
+
+function filterStatus(type){
+let rows = document.querySelectorAll("#gradeTable tbody tr");
+
+rows.forEach(row=>{
+
+if(type === "present"){
+row.style.display = row.dataset.present === "true" ? "" : "none";
+}
+else if(type === "absent"){
+row.style.display = row.dataset.present === "false" ? "" : "none";
+}
+else{
+row.style.display = row.dataset.result === type ? "" : "none";
+}
+
+});
+}
+
+function showAll(){
+document.querySelectorAll("#gradeTable tbody tr").forEach(row=>{
+row.style.display="";
+});
+}
+
+computeGrades();
+
+</script>
+
+</body>
+</html>
